@@ -51,3 +51,7 @@ update-properties:
 # create datums with metadata from many executions (counts are hard-coded in valohai.yaml)
 create-datums-with-metadata:
     vh pipeline run --adhoc --title "datums with metadata" create-datums-with-metadata
+
+# made-up training metrics, parameters passed through, e.g. just run-adhoc-train-metrics --learning-rate=0.05
+run-adhoc-train-metrics *args:
+    vh execution run --adhoc --title "train metrics" train-metrics {{ args }}

@@ -599,3 +599,20 @@
         type: task
         task: create-datums-task
     edges: []
+
+# Made-up training metrics, one JSON metadata line per epoch, for comparing executions
+- step:
+    name: train-metrics
+    image: python:3.12-slim
+    command:
+      - python metrics/train_metrics.py {parameters}
+    parameters:
+      - name: epochs
+        type: integer
+        default: 10
+      - name: learning_rate
+        type: float
+        default: 0.01
+      - name: seed
+        type: integer
+        default: 42
