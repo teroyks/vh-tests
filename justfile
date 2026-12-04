@@ -47,3 +47,7 @@ add-properties:
 update-properties:
     @echo "Updating 'foo', deleting 'bar'..."
     echo '{"foo": "new value", "bar": null}' | xh post http://127.0.0.1:8000/api/v0/datasets/018a2c06-09c2-4ff8-83e4-bd192d7258ef/metadata Authorization:"Token $API_TOKEN"
+
+# create datums with metadata from many executions (counts are hard-coded in valohai.yaml)
+create-datums-with-metadata:
+    vh pipeline run --adhoc --title "datums with metadata" create-datums-with-metadata

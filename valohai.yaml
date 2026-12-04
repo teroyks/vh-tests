@@ -73,6 +73,24 @@
         default: 1KiB
         type: string
 - step:
+    name: create-datums-with-metadata
+    image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+    command:
+      - uv init
+      - uv add valohai-utils
+      - uv add faker
+      - uv run python create_output_files/create_datums_with_metadata.py {parameters}
+    parameters:
+      - name: batch
+        default: 0
+        type: integer
+      - name: nr_of_files
+        default: 100
+        type: integer
+      - name: metadata_bytes
+        default: 500
+        type: integer
+- step:
     name: create-dataset-with-invalid-name
     description: |
       This step is used to test the validation of dataset names.
@@ -561,4 +579,23 @@
           command:
             - echo "autorestart is enabled"
             - echo "warning of non-spot instance shown"
+    edges: []
+
+# fill a project with many datums from many executions: one task execution per `batch` value,
+# each creating `nr_of_files` datums with about `metadata_bytes` of metadata (step defaults)
+- task:
+    name: create-datums-task
+    step: create-datums-with-metadata
+    type: grid_search
+    parameters:
+      - name: batch
+        style: multiple
+        rules:
+          items: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+- pipeline:
+    name: create-datums-with-metadata
+    nodes:
+      - name: create-datums
+        type: task
+        task: create-datums-task
     edges: []
