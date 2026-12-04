@@ -171,3 +171,6 @@ Makefile
 justfile
 .DS_Store
 .zed/
+
+# Benchmark output: datum IDs and measurements, specific to one project
+benchmark_multi_detail/out/
