@@ -54,6 +54,4 @@ with valohai.output_properties() as properties:
         )
 
         # Add file to a dataset
-        properties.add_to_dataset(
-            file=relative_file_path, dataset_version=dataset_version_uri
-        )
+        properties.add_to_dataset(file=relative_file_path, dataset_version=dataset_version_uri)

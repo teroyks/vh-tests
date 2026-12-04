@@ -12,6 +12,7 @@ INPUT_URL can be either a datum url (datum://...) or a dataset version (dataset:
 """
 
 from pathlib import Path
+
 import valohai
 
 valohai.prepare(

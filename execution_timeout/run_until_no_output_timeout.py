@@ -53,15 +53,11 @@ def main():
     print(f"✅ Ran for {duration_with_output} seconds.")
 
     duration_without_output = duration * 3
-    print(
-        f"Running without output for {duration_without_output} seconds unless stopped..."
-    )
+    print(f"Running without output for {duration_without_output} seconds unless stopped...")
     print("The execution should be stopped before this part of the test is finished.")
 
     time.sleep(duration_without_output)
-    print(
-        f"❌ Ran for {duration_without_output} seconds without output and was not stopped."
-    )
+    print(f"❌ Ran for {duration_without_output} seconds without output and was not stopped.")
 
 
 if __name__ == "__main__":

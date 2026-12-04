@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
-
 from valohai.paths import get_config_path  # type: ignore
 
 

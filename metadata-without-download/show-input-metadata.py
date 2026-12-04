@@ -13,11 +13,10 @@ Read more:
 - https://valohai.gitbook.io/valohai-docs/projects/data-versioning/dynamic-inputs
 """
 
-from collections import ChainMap
 import json
+from collections import ChainMap
 
 # fetch execution config
-
 from pathlib import Path
 
 CONFIG_DIR = Path("/valohai/config")

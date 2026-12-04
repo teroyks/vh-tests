@@ -5,6 +5,7 @@ Output a file, creating a project-scoped dataset with metadata.
 import datetime
 import json
 import logging
+import sys
 
 import valohai
 
@@ -63,16 +64,14 @@ with open(metadata_file_path, "w") as f:
     json.dump(metadata, f, indent=2)
     log.info("Metadata file created successfully.")
 
-exit()
+sys.exit()
 
 # using output_properties does not seem to be working...
 try:
     with valohai.output_properties() as properties:
         if not dataset_name:
             raise ValueError("Dataset name parameter is required.")
-        dataset_version_uri = properties.dataset_version_uri(
-            dataset_name, dataset_version
-        )
+        dataset_version_uri = properties.dataset_version_uri(dataset_name, dataset_version)
 
         output_path = valohai.outputs(output_dir)
         file_path = output_path.path(f"example-file-{current_datetime}.txt")

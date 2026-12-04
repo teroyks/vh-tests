@@ -101,9 +101,7 @@ for file_data in fetch_input_metadata():
     log.debug(f"Processing datum {datum_id} with properties: {properties}")
     if TEST_PROPERTY not in properties:
         value = random.randint(1, 100)
-        log.info(
-            f"==> Updating {datum_id} properties to include {TEST_PROPERTY} = {value}."
-        )
+        log.info(f"==> Updating {datum_id} properties to include {TEST_PROPERTY} = {value}.")
         set_property(datum_id, value)
     else:
         log.debug(f"Properties for {datum_id} already include 'my_prop': {properties}")
